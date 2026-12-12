@@ -1,9 +1,10 @@
 # Arafat Raboudi: portfolio
 
-Static one-page portfolio for GitHub Pages. No build step.
+Static portfolio for GitHub Pages. No build step.
 
 ## Files
-- `index.html`: the whole page (HTML, CSS and a small script)
+- `index.html`: the main portfolio (HTML, CSS and a small script)
+- `websites.html`: a separate showcase of website design and build projects
 - `assets/img/`: portrait, banner and gallery photos (WebP)
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 

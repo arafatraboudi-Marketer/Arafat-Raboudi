@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Design &amp; Builds | Arafat Raboudi</title>
+  <meta name="description" content="Explore websites built by Arafat Raboudi with AI-assisted workflows, creative direction and a focus on smooth, modern digital experiences.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://arafatraboudi-marketer.github.io/Arafat-Raboudi/websites.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #151b27;
+      --line: #283143;
+      --fg: #f1f3fa;
+      --muted: #aab4ca;
+      --accent: #ffb627;
+      --tile: #4fd1c1;
+      --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+      --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(79,209,193,.12), transparent 34rem),
+        radial-gradient(ellipse at 10% 28%, rgba(255,182,39,.08), transparent 32rem),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(90,108,156,.45);
+      background: rgba(13,17,23,.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(79,209,193,.45);
+      border-radius: 12px;
+      color: var(--tile);
+      background: rgba(79,209,193,.08);
+      font: 700 .85rem/1 var(--mono);
+    }
+    .brand-name { font: 600 .9rem/1.2 var(--body); letter-spacing: .01em; }
+    .top-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 30px); }
+    .top-links a { color: var(--muted); font: 500 .75rem/1 var(--mono); letter-spacing: .06em; text-decoration: none; text-transform: uppercase; transition: color .2s; }
+    .top-links a:hover, .top-links a:focus-visible { color: var(--accent); }
+    .top-links .back-link { color: var(--fg); }
+    .intro { padding-block: clamp(68px, 10vw, 122px) 68px; max-width: 860px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--tile); font: 500 .75rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+    h1 { max-width: 850px; margin: 0; font: 800 clamp(3.2rem, 9.5vw, 7rem)/.9 var(--display); letter-spacing: -.055em; text-wrap: balance; }
+    h1 span { color: var(--accent); }
+    .intro-copy { max-width: 600px; margin: 26px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.65; }
+    .work-label { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .work-label h2 { margin: 0; color: var(--muted); font: 500 .72rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .work-label span { color: var(--muted); font: 400 .72rem/1.4 var(--mono); }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 96px; }
+    .project {
+      min-width: 0;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 42%), var(--surface);
+      transition: transform .35s var(--ease), border-color .25s, box-shadow .35s;
+    }
+    .project:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--tile) 60%, var(--line)); box-shadow: 0 24px 60px -34px rgba(0,0,0,.9); }
+    .browser { overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 11px; background: #101722; }
+    .browser-bar { height: 38px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border-bottom: 1px solid rgba(255,255,255,.08); background: #171f2d; }
+    .browser-dots { display: flex; flex: none; gap: 5px; }
+    .browser-dots i { width: 7px; height: 7px; border-radius: 50%; background: #657087; }
+    .browser-dots i:first-child { background: #ff6c5c; }
+    .browser-dots i:nth-child(2) { background: #ffbd4a; }
+    .browser-dots i:nth-child(3) { background: #51c878; }
+    .address { min-width: 0; overflow: hidden; margin-inline: auto; padding: 5px 12px; border: 1px solid rgba(255,255,255,.06); border-radius: 999px; color: #aab4ca; background: rgba(0,0,0,.18); font: 400 .62rem/1 var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+    .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; isolation: isolate; background: #0d1117; }
+    .preview-fallback { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 13px; overflow: hidden; padding: 9%; background: radial-gradient(ellipse at 78% 25%, rgba(79,209,193,.25), transparent 38%), linear-gradient(130deg, #121b2a, #0d1117 70%); }
+    .preview-fallback::after { position: absolute; right: -9%; bottom: -34%; width: 52%; aspect-ratio: 1; border: 1px solid rgba(79,209,193,.28); border-radius: 50%; box-shadow: 0 0 0 24px rgba(79,209,193,.035), 0 0 0 54px rgba(79,209,193,.025); content: ""; }
+    .preview-kicker { position: relative; z-index: 1; color: var(--tile); font: 500 clamp(.5rem, 1vw, .7rem)/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .preview-title { position: relative; z-index: 1; max-width: 90%; margin: 0; color: #f1f3fa; font: 800 clamp(1.3rem, 4vw, 3.2rem)/.94 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    .preview-line { position: relative; z-index: 1; width: 28%; height: 3px; border-radius: 2px; background: var(--accent); }
+    .preview-sub { position: relative; z-index: 1; max-width: 70%; margin: 0; color: #c9d0e6; font-size: clamp(.55rem, 1.2vw, .8rem); line-height: 1.5; }
+    .preview-button { position: relative; z-index: 1; margin-top: 3px; padding: 7px 12px; border-radius: 999px; color: #1a1200; background: var(--accent); font: 600 clamp(.5rem, 1vw, .65rem)/1 var(--body); }
+    .preview-portfolio { background: radial-gradient(ellipse at 76% 38%, rgba(255,182,39,.19), transparent 38%), linear-gradient(135deg, #17223b, #0d1117 72%); }
+    .preview-arise { background: radial-gradient(ellipse at 78% 28%, rgba(151,192,159,.28), transparent 40%), linear-gradient(135deg, #263d39, #101b1b 74%); }
+    .preview-arise .preview-kicker { color: #b8d5b9; }
+    .preview-arise .preview-title { font-weight: 700; letter-spacing: -.035em; }
+    .preview-arise .preview-line { background: #d3b88a; }
+    .preview-arise .preview-button { background: #d3b88a; }
+    .live-preview { position: absolute; inset: 0; z-index: 2; width: 200%; height: 200%; border: 0; background: transparent; transform: scale(.5); transform-origin: top left; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 2px 8px; }
+    .project-type { color: var(--tile); font: 500 .67rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .project-year { color: var(--muted); font: 400 .67rem/1.4 var(--mono); }
+    .project h3 { margin: 0 2px 8px; font: 700 clamp(1.35rem, 2.4vw, 1.8rem)/1.1 var(--display); letter-spacing: -.02em; }
+    .project-description { min-height: 3.2em; margin: 0 2px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 2px 3px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .tag { color: var(--muted); font: 400 .65rem/1.4 var(--mono); letter-spacing: .04em; }
+    .visit-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font: 600 .82rem/1 var(--body); text-decoration: none; }
+    .visit-link span { transition: transform .2s var(--ease); }
+    .visit-link:hover span { transform: translate(3px,-3px); }
+    .contact-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 70px; padding: clamp(22px, 4vw, 38px); border: 1px solid rgba(79,209,193,.26); border-radius: 16px; background: linear-gradient(110deg, rgba(79,209,193,.1), rgba(255,182,39,.06)); }
+    .contact-cta h2 { margin: 0 0 7px; font: 700 clamp(1.35rem, 3vw, 2rem)/1.1 var(--display); }
+    .contact-cta p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+    .button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 999px; color: #1a1200; background: var(--accent); font: 600 .86rem/1 var(--body); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px var(--accent); }
+    footer { display: flex; justify-content: space-between; gap: 12px; padding-block: 22px 30px; border-top: 1px solid var(--line); color: var(--muted); font: 400 .7rem/1.5 var(--mono); }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--tile); outline-offset: 4px; }
+    @media (max-width: 720px) {
+      .projects { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+      .preview { aspect-ratio: 16 / 9; }
+      .preview-title { font-size: clamp(2rem, 8vw, 3rem); }
+      .preview-kicker, .preview-sub { font-size: .75rem; }
+      .preview-button { font-size: .7rem; }
+      .project-description { min-height: 0; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar-inner { min-height: 64px; }
+      .brand-name { font-size: .8rem; }
+      .top-links { gap: 14px; }
+      .top-links a { font-size: .66rem; }
+      .intro { padding-top: 68px; padding-bottom: 52px; }
+      .work-label span { display: none; }
+      .contact-cta { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Arafat Raboudi home">
+        <span class="brand-mark" aria-hidden="true">AR</span>
+        <span class="brand-name">Arafat Raboudi</span>
+      </a>
+      <nav class="top-links" aria-label="Main navigation">
+        <a class="back-link" href="index.html">Main portfolio</a>
+        <a href="#work">Selected work</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Independent web projects · AI-assisted builds</p>
+      <h1 id="page-title">Ideas into <span>digital experiences.</span></h1>
+      <p class="intro-copy">A selection of websites I’ve shaped from first idea to live experience—bringing creative direction and AI-assisted building together to make the web feel smooth, expressive and easy to explore.</p>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="work-label">
+        <h2 id="work-title">Selected website work</h2>
+        <span>Live projects · Open to explore</span>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="address">arafatraboudi-marketer.github.io/Arafat-Raboudi</span>
+            </div>
+            <div class="preview">
+              <div class="preview-fallback preview-portfolio" aria-hidden="true">
+                <span class="preview-kicker">Project manager · Strategic marketer</span>
+                <p class="preview-title">Arafat<br><span>Raboudi</span></p>
+                <span class="preview-line"></span>
+                <p class="preview-sub">Community, projects &amp; events—made to move people.</p>
+                <span class="preview-button">Explore portfolio</span>
+              </div>
+              <iframe class="live-preview" src="index.html" title="Preview of Arafat Raboudi’s portfolio website" loading="lazy" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </div>
+          <div class="project-meta"><span class="project-type">Personal portfolio</span><span class="project-year">Live site</span></div>
+          <h3>Arafat Raboudi</h3>
+          <p class="project-description">My own portfolio: a home for my experience, projects and the work I care about.</p>
+          <div class="project-footer">
+            <span class="tag">Strategy · Personal brand · AI-assisted</span>
+            <a class="visit-link" href="index.html" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="address">arisewithbaha.com</span>
+            </div>
+            <div class="preview">
+              <div class="preview-fallback preview-arise" aria-hidden="true">
+                <span class="preview-kicker">A digital home for</span>
+                <p class="preview-title">Arise<br>with Baha</p>
+                <span class="preview-line"></span>
+                <p class="preview-sub">A considered online presence, designed to make a first impression feel effortless.</p>
+                <span class="preview-button">Discover the website</span>
+              </div>
+              <iframe class="live-preview" src="https://arisewithbaha.com/" title="Preview of the Arise with Baha website" loading="lazy" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </div>
+          <div class="project-meta"><span class="project-type">Brand website</span><span class="project-year">Live site</span></div>
+          <h3>Arise with Baha</h3>
+          <p class="project-description">A brand website brought to life through an AI-assisted build and a focus on a smooth, modern experience.</p>
+          <div class="project-footer">
+            <span class="tag">Creative direction · AI-assisted</span>
+            <a class="visit-link" href="https://arisewithbaha.com/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-cta" aria-label="Contact about a website project">
+      <div>
+        <h2>Have an idea worth bringing online?</h2>
+        <p>Let’s turn it into a clear, creative website people enjoy exploring.</p>
+      </div>
+      <a class="button" href="index.html#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Arafat Raboudi · Website design &amp; builds</span>
+    <a href="index.html">Back to main portfolio ↑</a>
+  </footer>
+</body>
+</html>
