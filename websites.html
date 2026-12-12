@@ -22,6 +22,7 @@
       --accent: #FFB627;
       --accent-ink: #1A1200;
       --tile: #2BB3A3;
+      --pattern: url("assets/img/portfolio-pattern-dark.svg");
       --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
       --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -36,26 +37,25 @@
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
         --bg: #F4F6FC; --surface: #FFFFFF; --line: #D3DAEE; --fg: #0A1630; --muted: #4A5778;
-        --accent: #E39A00; --accent-ink: #1A1200; --tile: #0E8577; color-scheme: light;
+        --accent: #E39A00; --accent-ink: #1A1200; --tile: #0E8577; --pattern: url("assets/img/portfolio-pattern-light.svg"); color-scheme: light;
       }
     }
     :root[data-theme="light"] {
       --bg: #F4F6FC; --surface: #FFFFFF; --line: #D3DAEE; --fg: #0A1630; --muted: #4A5778;
-      --accent: #E39A00; --accent-ink: #1A1200; --tile: #0E8577; color-scheme: light;
+      --accent: #E39A00; --accent-ink: #1A1200; --tile: #0E8577; --pattern: url("assets/img/portfolio-pattern-light.svg"); color-scheme: light;
     }
     :root[data-theme="dark"] {
       --bg: #0d1117; --surface: #151b27; --line: #283143; --fg: #F1F3FA; --muted: #C9D0E6;
-      --accent: #FFB627; --accent-ink: #1A1200; --tile: #2BB3A3; color-scheme: dark;
+      --accent: #FFB627; --accent-ink: #1A1200; --tile: #2BB3A3; --pattern: url("assets/img/portfolio-pattern-dark.svg"); color-scheme: dark;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      background:
-        radial-gradient(ellipse at 82% 10%, color-mix(in srgb, var(--tile) 12%, transparent), transparent 34rem),
-        radial-gradient(ellipse at 10% 28%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 32rem),
-        var(--bg);
+      background-color: var(--bg);
+      background-image: var(--pattern);
+      background-repeat: repeat;
       background-attachment: fixed;
     }
     a { color: inherit; }
@@ -95,6 +95,28 @@
     .work-label h2 { margin: 0; color: var(--muted); font: 500 .72rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
     .work-label span { color: var(--muted); font: 400 .72rem/1.4 var(--mono); }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 96px; }
+    .upcoming {
+      position: relative;
+      display: flex;
+      grid-column: 1 / -1;
+      min-height: 180px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(22px, 4vw, 36px);
+      overflow: hidden;
+      border: 1px dashed color-mix(in srgb, var(--tile) 48%, var(--line));
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      transition: border-color .3s, background .3s, transform .3s var(--ease);
+    }
+    .upcoming:hover { transform: translateY(-3px); border-color: var(--tile); background: var(--surface); }
+    .upcoming-copy { position: relative; z-index: 1; max-width: 620px; }
+    .upcoming-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--tile); font: 500 .68rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .upcoming-label::before { width: 7px; height: 7px; border-radius: 50%; background: var(--tile); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tile) 15%, transparent); content: ""; }
+    .upcoming h3 { margin: 0 0 8px; font: 700 clamp(1.35rem, 3vw, 1.8rem)/1.1 var(--display); letter-spacing: -.025em; }
+    .upcoming p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .upcoming-mark { flex: none; color: color-mix(in srgb, var(--tile) 65%, transparent); font: 800 clamp(3rem, 8vw, 6rem)/1 var(--display); letter-spacing: -.08em; }
     .project {
       position: relative;
       isolation: isolate;
@@ -268,6 +290,14 @@
             <a class="visit-link" href="https://arisewithbaha.com/" target="_blank" rel="noopener">Visit website <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+        <aside class="upcoming" aria-label="More website projects are coming soon">
+          <div class="upcoming-copy">
+            <span class="upcoming-label">More work in progress</span>
+            <h3>More good things are on the way.</h3>
+            <p>I’ll share additional website projects here as soon as each client gives the green light.</p>
+          </div>
+          <span class="upcoming-mark" aria-hidden="true">+</span>
+        </aside>
       </div>
     </section>
 
