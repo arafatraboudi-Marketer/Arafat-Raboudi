@@ -259,20 +259,6 @@ p { margin: 0; }
 /* projects */
 .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .case { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.linkedin-posts { display: grid; gap: 14px; }
-.linkedin-post { min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: transform .3s var(--ease), border-color .25s, box-shadow .3s; }
-.linkedin-post:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 14px 35px -24px rgba(0,0,0,.45); }
-.linkedin-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font: 500 .72rem/1.4 var(--mono); color: var(--muted); }
-.linkedin-post p { margin: 0 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.linkedin-attachment { margin: 0 0 14px; color: var(--muted); font-size: .88rem; }
-.linkedin-post-link { display: inline-flex; align-items: center; gap: 7px; color: var(--tile); font: 600 .8rem/1.3 var(--mono); text-decoration: none; }
-.linkedin-post-link:hover { color: var(--accent); }
-.linkedin-post-link .ico { width: 15px; height: 15px; }
-.linkedin-state { margin: 0; color: var(--muted); }
-.linkedin-topline { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
-.linkedin-topline p { margin: 0; color: var(--muted); }
-.linkedin-follow { flex: none; }
-@media (max-width: 560px) { .linkedin-topline { align-items: flex-start; flex-direction: column; } .linkedin-post { padding: 18px; } }
 .case.lead { grid-column: 1 / -1; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .case.lead p, .case.lead .tag { color: var(--accent-ink); }
 .tag { font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tile); }
@@ -521,7 +507,6 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; overscroll-behavior: 
       <li><a href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a></li>
       <li><a href="#education"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg>Education</a></li>
       <li><a href="#projects"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Projects</a></li>
-      <li><a href="#linkedin"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a></li>
       <li><a href="websites.html"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Websites</a></li>
       <li><a href="#skills"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Skills</a></li>
       <li><a href="#gallery"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg>Gallery</a></li>
@@ -731,19 +716,6 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; overscroll-behavior: 
           </dl>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section id="linkedin">
-    <h2><span class="ico-tile"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.42v6.32zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg></span>LinkedIn</h2>
-    <div>
-      <div class="linkedin-topline">
-        <p>Latest public posts from my LinkedIn profile.</p>
-        <a class="btn ghost linkedin-follow" href="https://www.linkedin.com/in/arafat-raboudi-genc" target="_blank" rel="noopener">Follow on LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
-      </div>
-      <p class="linkedin-state" id="linkedin-state" role="status" aria-live="polite">Loading my latest posts…</p>
-      <div class="linkedin-posts" id="linkedin-posts"></div>
-      <p class="note">Posts refresh automatically every six hours. Open a post on LinkedIn to view its full media and conversation.</p>
     </div>
   </section>
 
@@ -1181,90 +1153,6 @@ html.lightbox-open, body.lightbox-open { overflow: hidden; overscroll-behavior: 
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   } catch (err) { root.classList.remove('js'); if (window.console) console.warn('dynamics disabled', err); }
-})();
-</script>
-<script>
-(function () {
-  var list = document.getElementById('linkedin-posts');
-  var state = document.getElementById('linkedin-state');
-  if (!list || !state) return;
-
-  function makeLink(url) {
-    try {
-      var parsed = new URL(url);
-      if (parsed.origin !== 'https://www.linkedin.com' || !/^\/feed\/update\/urn:li:(?:ugcPost|share):[A-Za-z0-9_-]+\/?$/.test(parsed.pathname)) return null;
-      return parsed.href;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  fetch('assets/data/linkedin-posts.json', { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Feed request failed.');
-      return response.json();
-    })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.posts)) throw new Error('Feed data is invalid.');
-      if (!data.posts.length) {
-        state.textContent = 'No public posts are available yet. Recent posts will appear here after the LinkedIn API connection is approved and configured.';
-        return;
-      }
-      data.posts.forEach(function (post) {
-        var url = makeLink(post.url);
-        if (!url) return;
-        var article = document.createElement('article');
-        article.className = 'linkedin-post';
-        var meta = document.createElement('div');
-        meta.className = 'linkedin-post-meta';
-        var author = document.createElement('span');
-        author.textContent = 'Arafat Raboudi';
-        meta.appendChild(author);
-        if (typeof post.createdAt === 'string') {
-          var date = new Date(post.createdAt);
-          if (!Number.isNaN(date.getTime())) {
-            var time = document.createElement('time');
-            time.dateTime = date.toISOString();
-            time.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
-            meta.appendChild(time);
-          }
-        }
-        article.appendChild(meta);
-        if (typeof post.commentary === 'string' && post.commentary) {
-          var text = document.createElement('p');
-          text.textContent = post.commentary;
-          article.appendChild(text);
-        }
-        if (typeof post.attachment === 'string' && post.attachment) {
-          var attachment = document.createElement('p');
-          attachment.className = 'linkedin-attachment';
-          attachment.textContent = post.attachment;
-          article.appendChild(attachment);
-        }
-        if (!post.commentary && !post.attachment) {
-          var preview = document.createElement('p');
-          preview.className = 'linkedin-attachment';
-          preview.textContent = 'Open LinkedIn to view this post.';
-          article.appendChild(preview);
-        }
-        var link = document.createElement('a');
-        link.className = 'linkedin-post-link';
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.innerHTML = 'View post <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>';
-        article.appendChild(link);
-        list.appendChild(article);
-      });
-      if (list.children.length) {
-        state.textContent = 'Showing the latest public posts.';
-      } else {
-        state.textContent = 'LinkedIn posts could not be displayed. Visit my profile to see the latest updates.';
-      }
-    })
-    .catch(function () {
-      state.textContent = 'LinkedIn posts could not be loaded. Visit my profile to see the latest updates.';
-    });
 })();
 </script>
 </body>
