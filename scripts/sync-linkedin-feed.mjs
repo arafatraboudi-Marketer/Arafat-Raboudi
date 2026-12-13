@@ -55,7 +55,8 @@ export async function fetchLatestPosts({ accessToken, authorUrn, version = DEFAU
     headers: {
       Authorization: `Bearer ${accessToken}`,
       'Linkedin-Version': version,
-      'X-Restli-Protocol-Version': '2.0.0'
+      'X-Restli-Protocol-Version': '2.0.0',
+      'X-RestLi-Method': 'FINDER'
     }
   }, 'Posts API');
   return normalizePosts(result.elements);

@@ -87,6 +87,7 @@ test('requests the current member posts with LinkedIn REST headers', async () =>
     assert.equal(request.options.headers.Authorization, 'Bearer access-token');
     assert.equal(request.options.headers['Linkedin-Version'], '202611');
     assert.equal(request.options.headers['X-Restli-Protocol-Version'], '2.0.0');
+    assert.equal(request.options.headers['X-RestLi-Method'], 'FINDER');
   } finally {
     globalThis.fetch = originalFetch;
   }
