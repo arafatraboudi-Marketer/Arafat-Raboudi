@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sfayen is an independent music producer and mixing engineer from Monastir, Tunisia. Explore releases and inquire about a project."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Sfayen — Producer, Recording & Mix Engineer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090b0b'/%3E%3Cpath d='M13 16h38v7H21v7h25v7H21v11h30v7H13z' fill='%23d4af37'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="styles.css?v=11" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="wave-cursor" id="wave-cursor" aria-hidden="true"></canvas>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Sfayen home">
+        <img class="brand-logo" src="assets/sfayen-logo.jpg" alt="Sfayen Production" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#music">MUSIC</a>
+        <a href="#services">SERVICES</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <button class="player" id="player" type="button" aria-pressed="false">
+        <span class="player-icon" aria-hidden="true"></span><span id="player-label">Play</span>
+        <span class="player-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <audio id="track" src="assets/track.mp3" loop preload="none"></audio>
+      <span class="progress" aria-hidden="true"></span>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-artwork" aria-hidden="true"></div>
+        <canvas class="hero-waveform" id="hero-waveform" aria-hidden="true"></canvas>
+        <div class="hero-crosshair crosshair-one" aria-hidden="true"></div>
+        <div class="hero-crosshair crosshair-two" aria-hidden="true"></div>
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="status-dot"></span> SFAYEN / INDEPENDENT SOUND FROM MONASTIR, TN</p>
+          <h1 id="hero-title"><span>Sounds from</span><br /><span class="glitch">somewhere</span> <em>else.</em></h1>
+          <p class="hero-description">
+            Producer & sound engineer. Field recordings, heavy low-end, living textures.
+            Music for the in-between.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#music">ENTER THE CATALOG <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#services">MIX / MASTER <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-index">35°46′N&nbsp; 10°50′E <span>—</span> 2026 / ON THE GROUND</p>
+          <p class="studio-specs"><span>120 BPM</span><i></i><span>24-BIT</span><i></i><span>96 KHZ</span><i></i><span>STUDIO MASTER</span></p>
+        </div>
+        <div class="hero-side-note" aria-hidden="true"><span>FIELD NOTES / 01</span><span>35°46′N<br />10°50′E</span></div>
+        <div class="hero-bottom"><span>PRODUCER / RECORDING / MIX</span><span>SCROLL TO DESCEND&nbsp; ↓</span></div>
+      </section>
+      <div class="sound-ticker" aria-label="Hip-hop, dub techno, field recordings, ambient, sound design">
+        <div class="ticker-track" aria-hidden="true">
+          <span>HIP-HOP</span><b>✳</b><span>DUB TECHNO</span><b>✳</b><span>FIELD RECORDINGS</span><b>✳</b><span>AMBIENT</span><b>✳</b><span>SOUND DESIGN</span><b>✳</b>
+          <span>HIP-HOP</span><b>✳</b><span>DUB TECHNO</span><b>✳</b><span>FIELD RECORDINGS</span><b>✳</b><span>AMBIENT</span><b>✳</b><span>SOUND DESIGN</span><b>✳</b>
+        </div>
+      </div>
+
+      <section class="music section-wrap" id="music" aria-labelledby="music-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / OUTPUT INDEX</p>
+            <h2 id="music-title">Made to be <em>felt.</em></h2>
+          </div>
+          <p class="section-note">FIELD-RECORDED / BEAT-DRIVEN<br />TRANSMISSIONS FROM THE STUDIO.</p>
+        </div>
+        <article class="featured-release" data-reveal>
+          <div class="release-art" aria-hidden="true">
+            <img class="ff-cover" src="https://cdn-images.dzcdn.net/images/cover/de310c491f5f3f2687efe345af03ac0b/500x500-000000-80-0-0.jpg" alt="" onerror="this.remove()" />
+            <span class="release-mark">SFAYEN / FIELD STUDIES</span>
+            <span class="release-stamp">SIDE A — 2026</span>
+            <p class="release-art-title">FROM<br /><span>FIELD</span><br />TO FIELD</p>
+          </div>
+          <div class="release-details">
+            <p class="eyebrow">ALBUM / OUT NOW <span class="release-year">2026</span></p>
+            <h3>From Field<br /><em>to Field</em></h3>
+            <p>
+              A study of place and movement. Living field recordings, stretched and
+              re-sampled into slow pressure, deep space, and dub techno rhythm.
+            </p>
+            <div class="links"><a href="https://www.deezer.com/en/album/1102588102" target="_blank" rel="noreferrer">Deezer</a><a href="https://music.youtube.com/playlist?list=OLAK5uy_lnaC9N5OPeRJz5B8VzC6cfO4pjGB9sScc" target="_blank" rel="noreferrer">YouTube Music</a><a href="https://www.tidal.com/album/563724006" target="_blank" rel="noreferrer">Tidal</a><a href="https://music.amazon.com/albums/B0HKSN3ZS7" target="_blank" rel="noreferrer">Amazon Music</a><a href="https://soundcloud.com/sfayen-music/sets/from-field-to-field" target="_blank" rel="noreferrer">SoundCloud</a><a href="https://ditto.fm/from-field-to-field" target="_blank" rel="noreferrer">All platforms</a></div>
+            <div class="release-platforms">
+              <button type="button" class="button button-primary" data-spotify="album/586IGSDjdp4hf8JA077SdR">▶ Play here</button>
+              <a class="button button-primary" href="https://open.spotify.com/album/586IGSDjdp4hf8JA077SdR" target="_blank" rel="noreferrer">
+                LISTEN ON SPOTIFY <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="https://www.youtube.com/@sfayen/videos" target="_blank" rel="noreferrer">
+                WATCH ON YOUTUBE <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        <div class="filters" role="group" aria-label="Filter releases"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="Album" aria-pressed="false">Albums</button><button type="button" data-filter="EP" aria-pressed="false">EPs</button><button type="button" data-filter="Single" aria-pressed="false">Singles</button></div>
+<div class="catalog">
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">ByMix</b><img src="https://cdn-images.dzcdn.net/images/cover/af8be2f7909dfd910970c215faefc7bc/500x500-000000-80-0-0.jpg" alt="ByMix cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">ByMix</h3><p>Single, 22 Oct 2026</p><div class="links"><a href="https://www.deezer.com/en/album/1121198702" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20ByMix" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>3 tracks</summary><ol><li><span dir="auto">Eaelybirds</span><time>5:48</time></li><li><span dir="auto">It&#x27;isakeeper</span><time>3:56</time></li><li><span dir="auto">Fuuuuuuééé</span><time>6:57</time></li></ol></details></article>
+<article class="card" data-type="Album"><div class="cover"><b dir="auto">From Field to Field</b><img src="https://cdn-images.dzcdn.net/images/cover/de310c491f5f3f2687efe345af03ac0b/500x500-000000-80-0-0.jpg" alt="From Field to Field cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">From Field to Field</h3><p>Album, 3 Oct 2026</p><button type="button" class="play-here" data-spotify="album/586IGSDjdp4hf8JA077SdR">▶ Play here</button><div class="links"><a href="https://www.deezer.com/en/album/1102588102" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20From%20Field%20to%20Field" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>8 tracks</summary><ol><li><span dir="auto">The Chord</span><time>4:33</time></li><li><span dir="auto">The Machine</span><time>8:22</time></li><li><span dir="auto">Field</span><time>5:05</time></li><li><span dir="auto">The Void</span><time>3:58</time></li><li><span dir="auto">The Mutation</span><time>3:16</time></li><li><span dir="auto">The Body</span><time>3:05</time></li><li><span dir="auto">The Nghitrecording</span><time>6:24</time></li><li><span dir="auto">The Return</span><time>3:04</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Oversteer</b><img src="https://cdn-images.dzcdn.net/images/cover/b0aa5b9717c101f2c10394202563dc96/500x500-000000-80-0-0.jpg" alt="Oversteer cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Oversteer</h3><p>Single, 2 Sep 2026</p><div class="links"><a href="https://www.deezer.com/en/album/1062624271" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Oversteer" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>3 tracks</summary><ol><li><span dir="auto">Oversteer</span><time>3:37</time></li><li><span dir="auto">In Motion</span><time>7:29</time></li><li><span dir="auto">Drift</span><time>8:26</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">أهمل - Neglect</b><img src="https://cdn-images.dzcdn.net/images/cover/b6ed07e882899b352bba5db7e6119f5b/500x500-000000-80-0-0.jpg" alt="أهمل - Neglect cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">أهمل - Neglect</h3><p>Single, 8 Nov 2025</p><div class="links"><a href="https://www.deezer.com/en/album/847564582" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20%D8%A3%D9%87%D9%85%D9%84%20-%20Neglect" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">أهمل - Neglect</span><time>1:11</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Glow</b><img src="https://cdn-images.dzcdn.net/images/cover/f44198c9aaaa53421674eb2db7612aeb/500x500-000000-80-0-0.jpg" alt="Glow cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Glow</h3><p>Single, 7 Nov 2025</p><div class="links"><a href="https://www.deezer.com/en/album/846958822" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Glow" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Glow</span><time>6:09</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Gharak - غارق</b><img src="https://cdn-images.dzcdn.net/images/cover/ac88e01ea40e7943317c9700be65195e/500x500-000000-80-0-0.jpg" alt="Gharak - غارق cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Gharak - غارق</h3><p>Single, 3 Sep 2025</p><div class="links"><a href="https://www.deezer.com/en/album/814309371" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Gharak%20-%20%D8%BA%D8%A7%D8%B1%D9%82" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Gharak - غارق</span><time>1:59</time></li></ol></details></article>
+<article class="card" data-type="Album"><div class="cover"><b dir="auto">Library</b><img src="https://cdn-images.dzcdn.net/images/cover/291683576750bc27e7d5282941191324/500x500-000000-80-0-0.jpg" alt="Library cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Library</h3><p>Album, 23 Aug 2025</p><div class="links"><a href="https://www.deezer.com/en/album/808447941" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Library" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>18 tracks</summary><ol><li><span dir="auto">7 G Real A</span><time>2:16</time></li><li><span dir="auto">Aria</span><time>3:24</time></li><li><span dir="auto">F in a Circle</span><time>3:35</time></li><li><span dir="auto">Fall</span><time>5:25</time></li><li><span dir="auto">Footnotes of a Dream</span><time>9:18</time></li><li><span dir="auto">Gloss</span><time>6:00</time></li><li><span dir="auto">History</span><time>7:25</time></li><li><span dir="auto">Intuition</span><time>3:15</time></li><li><span dir="auto">Lucky</span><time>3:36</time></li><li><span dir="auto">Margins</span><time>3:58</time></li><li><span dir="auto">Next Chap</span><time>2:45</time></li><li><span dir="auto">Quick Flip</span><time>0:43</time></li><li><span dir="auto">R &amp; R</span><time>5:07</time></li><li><span dir="auto">Rainy Day</span><time>3:26</time></li><li><span dir="auto">Return Slot</span><time>2:25</time></li><li><span dir="auto">Sci-Fidelity</span><time>3:33</time></li><li><span dir="auto">The Roof</span><time>1:23</time></li><li><span dir="auto">Written In Reverb</span><time>8:15</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Burn</b><img src="https://cdn-images.dzcdn.net/images/cover/966cf0c59f391c995aa40bddce410c8f/500x500-000000-80-0-0.jpg" alt="Burn cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Burn</h3><p>Single, 22 Aug 2025</p><div class="links"><a href="https://www.deezer.com/en/album/807962461" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Burn" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Burn</span><time>2:48</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">That Gift &quot;Chasing Summer&quot;</b><img src="https://cdn-images.dzcdn.net/images/cover/4bc7860b5a1a0714dbb4994f491774b8/500x500-000000-80-0-0.jpg" alt="That Gift &quot;Chasing Summer&quot; cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">That Gift &quot;Chasing Summer&quot;</h3><p>Single, 14 Aug 2025</p><div class="links"><a href="https://www.deezer.com/en/album/803911961" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20That%20Gift%20%22Chasing%20Summer%22" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">That Gift &quot;Chasing Summer&quot;</span><time>6:23</time></li></ol></details></article>
+<article class="card" data-type="Album"><div class="cover"><b dir="auto">Dust Hop</b><img src="https://cdn-images.dzcdn.net/images/cover/e8033ddf063f6b9c781a8728ae00bba5/500x500-000000-80-0-0.jpg" alt="Dust Hop cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Dust Hop</h3><p>Album, 10 Aug 2025</p><div class="links"><a href="https://www.deezer.com/en/album/802553051" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Dust%20Hop" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>7 tracks</summary><ol><li><span dir="auto">L.v.l 1</span><time>4:31</time></li><li><span dir="auto">L.v.l 2</span><time>2:47</time></li><li><span dir="auto">L.v.l 3</span><time>2:43</time></li><li><span dir="auto">L.v.l 4</span><time>2:33</time></li><li><span dir="auto">L.v.l 5</span><time>2:06</time></li><li><span dir="auto">L.v.l 6</span><time>3:00</time></li><li><span dir="auto">L.v.l 7</span><time>3:05</time></li></ol></details></article>
+<article class="card" data-type="Album"><div class="cover"><b dir="auto">We All Faulty We All Nature 2</b><img src="https://cdn-images.dzcdn.net/images/cover/777a66965590ea189acd0762cb7282e3/500x500-000000-80-0-0.jpg" alt="We All Faulty We All Nature 2 cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">We All Faulty We All Nature 2</h3><p>Album, 23 Jul 2025</p><div class="links"><a href="https://www.deezer.com/en/album/788378841" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20We%20All%20Faulty%20We%20All%20Nature%202" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>9 tracks</summary><ol><li><span dir="auto">! N T R O</span><time>1:43</time></li><li><span dir="auto">Open Room, Closed World</span><time>4:40</time></li><li><span dir="auto">They Don&#x27;t Get It, but I Do</span><time>3:00</time></li><li><span dir="auto">Version of Me</span><time>5:23</time></li><li><span dir="auto">But Here I Am</span><time>2:31</time></li><li><span dir="auto">Not Ment for This World</span><time>9:54</time></li><li><span dir="auto">!N Case ! Vanish</span><time>7:00</time></li><li><span dir="auto">F O O T - S T E P S</span><time>5:53</time></li><li><span dir="auto">D O N E - W8Ting</span><time>2:44</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Freestyle : مخي داهي</b><img src="https://cdn-images.dzcdn.net/images/cover/933e59140023bb51481d34b1f71a8de7/500x500-000000-80-0-0.jpg" alt="Freestyle : مخي داهي cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Freestyle : مخي داهي</h3><p>Single, 12 Jul 2025</p><div class="links"><a href="https://www.deezer.com/en/album/782860011" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Freestyle%20%3A%20%D9%85%D8%AE%D9%8A%20%D8%AF%D8%A7%D9%87%D9%8A" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Freestyle : مخي داهي</span><time>3:23</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">User 0</b><img src="https://cdn-images.dzcdn.net/images/cover/65591515fc5adc805d58536d1d3c1d6f/500x500-000000-80-0-0.jpg" alt="User 0 cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">User 0</h3><p>Single, 27 May 2025</p><div class="links"><a href="https://www.deezer.com/en/album/759845661" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20User%200" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">User 0</span><time>2:02</time></li></ol></details></article>
+<article class="card" data-type="EP"><div class="cover"><b dir="auto">We All Faulty We All Nature</b><img src="https://cdn-images.dzcdn.net/images/cover/841574f3a6e599b434db9729e4af1051/500x500-000000-80-0-0.jpg" alt="We All Faulty We All Nature cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">We All Faulty We All Nature</h3><p>EP, 23 May 2025</p><div class="links"><a href="https://www.deezer.com/en/album/758181571" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20We%20All%20Faulty%20We%20All%20Nature" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>5 tracks</summary><ol><li><span dir="auto">Transparency</span><time>6:29</time></li><li><span dir="auto">Confession</span><time>5:13</time></li><li><span dir="auto">Discovery</span><time>4:21</time></li><li><span dir="auto">Reassessment</span><time>7:23</time></li><li><span dir="auto">Disclosure</span><time>6:11</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Unravel</b><img src="https://cdn-images.dzcdn.net/images/cover/682f9580f00940181bb5725234b51d41/500x500-000000-80-0-0.jpg" alt="Unravel cover art" loading="lazy" onerror="this.remove()" /></div><h3 dir="auto">Unravel</h3><p>Single, 11 Apr 2025</p><div class="links"><a href="https://www.deezer.com/en/album/736475151" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Unravel" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Unravel</span><time>3:28</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Uff!</b></div><h3 dir="auto">Uff!</h3><p>Single, 29 Jun 2024</p><div class="links"><a href="https://www.deezer.com/en/artist/191670707" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Uff%21" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Uff!</span><time>1:53</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Mazāj مزاج</b></div><h3 dir="auto">Mazāj مزاج</h3><p>Single, 27 Jun 2024</p><div class="links"><a href="https://www.deezer.com/en/artist/191670707" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20Maz%C4%81j%20%D9%85%D8%B2%D8%A7%D8%AC" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>1 track</summary><ol><li><span dir="auto">Mazāj مزاج</span><time>2:30</time></li></ol></details></article>
+<article class="card" data-type="Single"><div class="cover"><b dir="auto">Pépé</b></div><h3 dir="auto">Pépé</h3><p>Single, 31 May 2024</p><div class="links"><a href="https://www.deezer.com/en/artist/191670707" target="_blank" rel="noreferrer">Deezer</a><a href="https://open.spotify.com/search/Sfayen%20P%C3%A9p%C3%A9" target="_blank" rel="noreferrer">Spotify</a></div><details><summary>3 tracks</summary><ol><li><span dir="auto">Pépé</span><time>2:47</time></li><li><span dir="auto">Web of Insight</span><time>1:30</time></li><li><span dir="auto">Sayess</span><time>3:48</time></li></ol></details></article>
+</div>
+        <button class="button button-outline open-dock" type="button">PLAY POPULAR SONGS HERE</button>
+      </section>
+
+      <section class="services section-wrap" id="services" aria-labelledby="services-title">
+        <div class="studio-gear gear-mic" aria-hidden="true">
+          <svg viewBox="0 0 120 260">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path class="gear-cable" d="M59 0v42c0 12 13 13 13 27v25" />
+              <path d="M11 96h81M19 96l28 12m-28-12 28-12m43 12 20-8" />
+              <path d="M72 88v-13m-13 31v14m-18 0h36m-30 0-8 12m40-12 8 12" />
+              <rect x="52" y="126" width="21" height="65" rx="10" />
+              <path d="M57 134v48m5-48v48m5-48v48M47 148h-7v19h7m31-19h-5m0 19h5" />
+              <path d="M62 191v17m-11 0h22m-18 0-8 12m22-12 8 12" />
+            </g>
+            <circle cx="62.5" cy="158" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="studio-gear gear-headphones" aria-hidden="true">
+          <svg viewBox="0 0 160 170">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 91V75a50 50 0 0 1 100 0v16" />
+              <path d="M35 81v49m90-49v49" />
+              <rect x="22" y="82" width="25" height="58" rx="11" />
+              <rect x="113" y="82" width="25" height="58" rx="11" />
+              <path d="M29 95v31m7-31v31m84-31v31m7-31v31" />
+              <path d="M57 30q23-14 46 0" stroke-dasharray="2 6" />
+            </g>
+          </svg>
+        </div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / SERVICES : 01—03</p>
+            <h2 id="services-title">Your sound,<br /><em>finished.</em></h2>
+          </div>
+          <p class="section-note">INDEPENDENT ENGINEERING<br />FOR THE OUTSIDE FREQUENCIES.</p>
+        </div>
+        <div class="service-grid" data-reveal>
+          <article class="service-card">
+            <span class="service-index">[01]</span><span class="service-symbol" aria-hidden="true">◉</span>
+            <h3>Mixing</h3>
+            <p>Space, movement, and clarity—built around what makes your track yours.</p>
+            <a class="text-link" href="#contact">ASK ABOUT MIXING</a>
+          </article>
+          <article class="service-card">
+            <span class="service-index">[02]</span><span class="service-symbol" aria-hidden="true">⌁</span>
+            <h3>Mastering</h3>
+            <p>The final details, translation, and impact your music needs to travel.</p>
+            <a class="text-link" href="#contact">ASK ABOUT MASTERING</a>
+          </article>
+          <article class="service-card">
+            <span class="service-index">[03]</span><span class="service-symbol" aria-hidden="true">⟲</span>
+            <h3>Production</h3>
+            <p>From sound design and sample work to a fully shaped, finished record.</p>
+            <a class="text-link" href="#contact">ASK ABOUT PRODUCTION</a>
+          </article>
+        </div>
+        <a class="button button-outline" href="#contact">START A PROJECT <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="about section-wrap" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">03 / FIELD NOTES : SFAYEN</p>
+        <div class="about-copy" data-reveal>
+          <h2 id="about-title">Listening for<br />what’s <em>already there.</em></h2>
+          <div>
+            <p>
+              Based in Monastir, Tunisia, I work between hip-hop, dub techno,
+              minimalism, and ambient electronics. I’m drawn to the life inside a
+              sound: street corners, open air, a place changing as the day fades.
+            </p>
+            <p>
+              I stretch, chop, and resample the world around me into beats and
+              atmospheres. Organic, imperfect, human—then pushed somewhere digital.
+            </p>
+            <a class="text-link" href="https://www.instagram.com/sfayen/" target="_blank" rel="noreferrer">
+              FOLLOW FIELD NOTES <span aria-hidden="true">↗</span>
+            </a>
+            <a class="location-link" href="https://maps.app.goo.gl/vhWBWt971bHRamSD7" target="_blank" rel="noreferrer">
+              <span class="location-pin" aria-hidden="true">⌖</span>
+              <span><strong>MONASTIR, TUNISIA</strong><small>OPEN LOCATION IN MAPS</small></span>
+              <span class="location-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">04 / OPEN CHANNEL</p>
+        <h2 id="contact-title">Got a sound<br />in <em>mind?</em></h2>
+        <p>FOR MIXING / MASTERING / PRODUCTION — OR JUST TO SAY HELLO.</p>
+        <a class="button button-primary" href="https://www.instagram.com/sfayen/" target="_blank" rel="noreferrer">
+          GET IN TOUCH <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+
+    <aside class="spotify-player" id="dock" aria-label="Spotify player" inert>
+          <div class="player-heading">
+            <div class="player-status">
+              <p class="eyebrow">LIVE CATALOG / SPOTIFY</p>
+              <span class="vu-meter" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <a class="text-link" href="https://open.spotify.com/artist/4GhMSSyD4P2ZExVdSmQEg7" target="_blank" rel="noreferrer">
+              OPEN ARTIST PAGE <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="filters dock-tabs"><button type="button" data-spotify="artist/4GhMSSyD4P2ZExVdSmQEg7" aria-pressed="true">Popular songs</button><button type="button" data-spotify="album/586IGSDjdp4hf8JA077SdR" aria-pressed="false">From Field to Field</button></div>
+          <div class="spotify-embed">
+            <iframe
+              title="Sfayen's Spotify artist catalog"
+              src="https://open.spotify.com/embed/artist/4GhMSSyD4P2ZExVdSmQEg7?utm_source=generator&theme=0"
+              width="100%"
+              height="352"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+        </aside>
+    <button class="dock-toggle" type="button" aria-controls="dock" aria-expanded="false">♫ Spotify</button>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#top" aria-label="Sfayen home">
+        <img class="brand-logo" src="assets/sfayen-logo.jpg" alt="Sfayen Production" />
+      </a>
+      <p>INDEPENDENT SOUND FROM MONASTIR, TN.</p>
+      <a href="https://www.instagram.com/sfayen/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      <span class="copyright">© <span id="year">2026</span> SFAYEN</span>
+    </footer>
+    <script src="script.js?v=11"></script>
+  </body>
+</html>
